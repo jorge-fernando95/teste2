@@ -1,0 +1,1 @@
+const telefoneInput = document.getElementById('telefone');

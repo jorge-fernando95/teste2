@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleStore - Loja de Roupas</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>StyleStore</h1>
+    <nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Pesquisar" aria-label="Pesquisar"/>
+      <button class="btn btn-outline-success" type="submit">Pesquisar</button>
+    </form>
+  </div>
+</nav>
+    <nav>
+    <a href="sobrenos.html">sobre nos</a>
+    <a href="nossaloja.html">nossa loja</a>
+    <a href="contato.html">contato</a>
+    </nav>
+    
+    <div class="cart" onclick="toggleCart()">
+        🛒 Carrinho (<span id="cart-count">0</span>)
+    </div>
+</header>
+
+
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="promo.png" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="Banners Promocionais - 19-08-2019_1.webp" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="111.webp" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<nav>
+    <button onclick="filterProducts('all')">Todos</button>
+    <button onclick="filterProducts('camisa')">Camisas</button>
+    <button onclick="filterProducts('calca')">Calças</button>
+    <button onclick="filterProducts('vestido')">Vestidos</button>
+    
+</nav>
+
+<div class="container-products" id="product-list"></div>
+
+<div class="cart-modal" id="cart-modal">
+    <h2>Seu Carrinho</h2>
+    <div id="cart-items"></div>
+    <div class="fw-bold mt-3">Total: R$ <span id="cart-total">0</span></div>
+    <button class="btn btn-success w-100 mt-3">Finalizar Compra</button>
+    <a href="index.html">
+  <button>voltar</button>
+</a>
+</div>
+
+<footer>
+    © 2026 StyleStore - Para todos os gostos
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const products = [
+    {id: 1, name: "Camisa", price: 79.90, category: "camisa", img: "d-trust-moda-masculina-streetwear.webp"},
+    {id: 2, name: "Calça social",price: 149.90, category: "calca", img: "CalcaSocialFemininaAlfaiatariaCinturaAlta.webp"},
+    {id: 3, name: "calça jeans", price: 129.90, category: "calca", img: "calca-jeans-medio-em-jeans.webp"},
+    {id: 4,name: "blusa",price: 129.90, category: "camisa",img: "blusa.jpg"},
+    {id: 5,name: "blusa", price: 129.90, category: "camisa",img: "blusa preta.webp"},
+    {id: 6,name: "camisa", price: 129.90, category: "camisa", img: "-camisa-streetwear-treino.webp"},
+    {id: 7, name: "vestido", price:99.90, category: "vestido",img: "vesti.webp"},
+    {id: 8, name: "vestido",price:99,category: "vestido",img:"farm vestido.webp"},
+     {id: 9, name: "Calça",price: 49.90, category: "calca",img:"masculina.webp"},
+      {id:10, name: "vestido",price:99,category: "vestido",img:"farm_vestido.webp"},
+];
+
+let cart = [];
+
+function displayProducts(filteredProducts) {
+    const productList = document.getElementById("product-list");
+    productList.innerHTML = "";
+
+    filteredProducts.forEach(product => {
+        productList.innerHTML += `
+            <div class="product">
+                <img src="${product.img}">
+                <h5 class="mt-2">${product.name}</h5>
+                <p>R$ ${product.price.toFixed(2)}</p>
+                <button onclick="addToCart(${product.id})">Adicionar</button>
+            </div>
+        `;
+    });
+}
+
+function filterProducts(category) {
+    if (category === "all") {
+        displayProducts(products);
+    } else {
+        const filtered = products.filter(p => p.category === category);
+        displayProducts(filtered);
+    }
+}
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    updateCart();
+}
+
+function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+    const cartTotal = document.getElementById("cart-total");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        total += item.price;
+        cartItems.innerHTML += `<div>${item.name} - R$ ${item.price.toFixed(2)}</div>`;
+    });
+
+    cartCount.innerText = cart.length;
+    cartTotal.innerText = total.toFixed(2);
+}
+
+function toggleCart() {
+    document.getElementById("cart-modal").classList.toggle("active");
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>

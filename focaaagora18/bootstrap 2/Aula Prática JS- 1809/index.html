@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><E-commerce></title>
+        <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Galeria</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Carrinho de Compras</h1>
+        <div class="produtos">
+            <h2>Produtos</h2>
+            <ul>
+                <li>
+                    <span>Tênis Superstar masculino por</span>
+                    <span>R$ 236,90</span>
+                    <img src="./Atividade - 1809.webp" alt="Tênis" width="180px" height="180px">
+                    <button onclick="adicionarProduto( `Tênis` , 236.90 , `./Atividade - 1809.webp`)">Adiciona ao Carrinho</button>
+                </li>
+                <li>
+                     <span>Jaqueta da Ferrari por</span>
+                    <span>R$ 250,96</span>
+                    <img src="./Jaqueta.webp" alt="Jaqueta" width="180px" height="180px">
+                    <button onclick="adicionarProduto( `Jaqueta` , 250.96 , `./Jaqueta.webp`)">Adiciona ao Carrinho</button>
+                </li>
+                <li>
+                     <span>Jorts masculino por</span>
+                    <span>R$ 170,00</span>
+                    <img src="./Jorts.jpg" alt="Jorts" width="180px" height="180px">
+                    <button onclick="adicionarProduto( `Jorts` , 170.00 , `./Jorts.jpg`)">Adiciona ao Carrinho</button>
+                </li>
+                <li>
+                    <span>Moletom por</span>
+                    <span>R$ 65,50</span>
+                    <img src="./Moletom.webp" alt="Moletom" width="180px" height="180px">
+                    <button onclick="adicionarProduto( `Moletom` , 65.50 , `./Moletom.webp`)">Adiciona ao Carrinho</button>
+                </li>
+            </ul>
+        </div>
+        <div class="carrinho-tab" onclick="toggleCarrinho()">Carrinho</div>
+
+        <div class="carrinho">
+            <h2>Carrinho de Compras</h2>
+            <ul class="lista-carrinho"></ul>
+            <p>Total: R$ <span class="total-carrinho">0</span></p>
+            <div class="paypal-button-container"></div>
+        </div>
+    </main>
+    
+</body>
+</html>

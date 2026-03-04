@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="home.css" rel="stylesheet">
+</head>
+
+<body>
+
+    
+  <header>
+    <nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand">MarAzul</a>
+    <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+      <button class="btn btn-outline-success" type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+  </header>
+
+  <main>
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="carrossel/cliente.orfertas.png" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="carrossel/orfertas.png" class="d-block w-100" alt="...">
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Próxiomo</span>
+  </button>
+</div>
+
+
+<a class="btn btn-warning" href="biscoitos.html" role="button">Biscoitos</a>
+<button type="button" class="btn btn-warning">Congelados</button>
+<button type="button" class="btn btn-warning">Limpeza</button>
+<button type="button" class="btn btn-warning">Lacticínios</button>
+<button type="button" class="btn btn-warning">Básicos</button>
+
+
+    <main class="container my-5" id="produtos">
+        <h2 class="mb-4">Destaques da Semana</h2>
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/acucar.png" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Açúcar Refinado</h5>
+                        <p class="text-muted small">Categoria: Básicos</p>
+                        <h4 class="text-success">R$ 9,90</h4>
+                        <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Açúcar Refinado', 9.90, 'produtos/acucar.png')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/sal.png" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Sal</h5>
+                        <p class="text-muted small">Categoria: Básicos</p>
+                        <h4 class="text-success">R$  4,00</h4>
+                       <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Sal', 4.00, 'produtos/sal.png')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/farinha.webp" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Farinha de Trigo</h5>
+                        <p class="text-muted small">Categoria: Básicos</p>
+                        <h4 class="text-success">R$ 9,90</h4>
+                        <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Farinha de Trigo', 9.90, 'produtos/farinha.webp')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/leite contensado.webp" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Leite Condensado</h5>
+                        <p class="text-muted small">Categoria: Lacticínios</p>
+                        <h4 class="text-success">R$ 3,90</h4>
+                        <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Leite Condensado', 3.90, 'produtos/leite contensado.webp')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/leite.jpg" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">leite Integral</h5>
+                        <p class="text-muted small">Categoria: Lacticínios</p>
+                        <h4 class="text-success">R$ 5,50</h4>
+                       <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Leite Integral', 5.50, 'produtos/leite.jpg')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/feijao.png" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Feijão</h5>
+                        <p class="text-muted small">Categoria: Básicos</p>
+                        <h4 class="text-success">R$ 11,00</h4>
+                        <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Feijão', 11.00, 'produtos/feijao.png')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/macarrao.png" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Macarrão</h5>
+                        <p class="text-muted small">Categoria: Básicos</p>
+                        <h4 class="text-success">R$ 4,08</h4>
+                        <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Macarrão', 4.08, 'produtos/macarrao.png')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 card-product shadow-sm">
+                    <img src="produtos/tang.jpg" class="card-img-top" alt="Produto">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Tang</h5>
+                        <p class="text-muted small">Categoria: Básicos</p>
+                        <h4 class="text-success">R$ 0,95</h4>
+                        <button class="btn btn-outline-success w-100" onclick="adicionarproduto('Tang', 0.95, 'produtos/tang.jpg')">
+    <i class="bi bi-plus-lg"></i> Adicionar
+</button>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+    </main>
+
+    <div class="Carrinho">
+    <button class="btn-fechar" onclick="toggleCarrinho()">&times;</button>
+    
+    <h2>Carrinho de Compras</h2>
+    <ul class="listar-Carrinho"></ul>
+    <p>Total: R$ <span class="total-Carrinho">0</span></p>
+    <div id="paypal-button-container"></div>
+</div>d="paypal-button-container"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 MarAzul - O supermercado mais super que existe no horizonte</p>
+  </footer>
+
+
+  <script src="https://www.paypal.com/sdk/js?client-id=AXTUsh_VKLZ6hXjQ500lcaKAOKIQ7CKFM-yohSFecpPlVNIj4Z-S8O3nSG2U3O7dDoB33rxN5YpMJtVb&currency=BRL"></script>
+  <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>

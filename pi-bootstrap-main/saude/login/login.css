@@ -1,0 +1,83 @@
+:root {
+    --brand-success: #10b981;
+    --brand-dark: #059669;
+}
+
+body {
+    background: radial-gradient(circle at top left, #e8f5e9 0%, #f8fafc 50%);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.navbar-brand {
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    transition: all 0.3s ease;
+    border-radius: 0.375rem;
+}
+
+.nav-link:hover {
+    color: var(--brand-success) !important;
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.card {
+    border-radius: 1.25rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.form-control,
+.form-select {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-success);
+    background-color: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-select:focus ~ label {
+    color: var(--brand-success);
+}
+
+.btn-success {
+    background-color: var(--brand-success);
+    transition: all 0.3s ease;
+    border-radius: 0.75rem;
+}
+
+.btn-success:hover {
+    background-color: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:active {
+    transform: translateY(0);
+}
+
+.btn-link {
+    transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+    color: var(--brand-success) !important;
+}
+
+@media (min-width: 992px) {
+    .card {
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+    }
+}

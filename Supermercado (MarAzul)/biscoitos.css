@@ -1,0 +1,255 @@
+/* ====== CONFIG GERAL ====== */
+body {
+    background-color: #0b4a78; /* Azul MarAzul */
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+/* ====== NAVBAR ====== */
+.navbar {
+    background-color: #0b4a78 !important;
+    padding: 15px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar .navbar-brand {
+    color: white !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar .form-control {
+    border-radius: 20px;
+}
+
+/* Ajuste do botão de busca para combinar com o tema */
+.navbar .btn-outline-success {
+    border-radius: 20px;
+    background-color: #ffc107;
+    border: none;
+    color: black !important;
+}
+
+/* ====== CARROSSEL ====== */
+.carousel-item img {
+    height: 350px;
+    object-fit: cover;
+    filter: brightness(70%);
+}
+
+/* ====== PAGINAÇÃO ====== */
+.pagination {
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.pagination .page-link {
+    background-color: #083a5e;
+    border: 1px solid #ffc107;
+    color: white;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: black;
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: #052a44;
+    color: #6c757d;
+    border-color: #0b4a78;
+}
+
+/* ====== PRODUTOS ====== */
+#produtos {
+    background-color: #0b4a78;
+    padding-bottom: 100px; /* Espaço para o footer fixo */
+}
+
+#produtos h2 {
+    color: white;
+    font-weight: bold;
+    border-left: 5px solid #ffc107;
+    padding-left: 15px;
+}
+
+.card-product {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: none;
+    color: black; /* Texto dentro do card fica preto para leitura no fundo branco */
+}
+
+.card-product:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+}
+
+.card-product img {
+    height: 180px;
+    object-fit: contain;
+    padding: 15px;
+    background-color: #fff;
+}
+
+.card-body h4 {
+    color: #198754; /* Verde sucesso */
+    font-weight: bold;
+}
+
+.card-product .btn-outline-success {
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* ====== PAINEL DO CARRINHO (SIDEBAR) ====== */
+.Carrinho {
+    display: none; /* Controlado pelo JS */
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px; /* Largura levemente maior para conforto */
+    height: 100vh;
+    background-color: #ffffff;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    z-index: 2000; /* Acima de tudo */
+    padding: 25px;
+    color: #333;
+    overflow-y: auto;
+    border-left: 4px solid #ffc107;
+}
+
+.Carrinho h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #0b4a78;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Lista de Itens no Carrinho */
+.listar-Carrinho {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.listar-Carrinho li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 0.9rem;
+}
+
+.listar-Carrinho img {
+    border-radius: 5px;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 1px solid #ddd;
+}
+
+.listar-Carrinho span {
+    flex-grow: 1;
+    margin: 0 5px;
+}
+
+/* Botão de Remover dentro do Carrinho */
+.listar-Carrinho button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+
+.listar-Carrinho button:hover {
+    background-color: #cc0000;
+}
+
+/* Total e Botão PayPal */
+.Carrinho p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 20px;
+    color: #198754;
+}
+
+#paypal-button-container {
+    margin-top: 20px;
+}
+
+/* ====== BOTÃO FLUTUANTE (GATILHO) ====== */
+.Carrinho-Lab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #ffc107; /* Amarelo para combinar com a identidade */
+    color: #0b4a78;
+    padding: 15px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 1500;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.Carrinho-Lab:hover {
+    transform: translateY(-5px);
+    background-color: #e5ac00;
+}
+
+/* Botão de Fechar no topo do Carrinho */
+.btn-fechar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: #0b4a78;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-fechar:hover {
+    color: #ff4d4d;
+    transform: scale(1.1);
+}
+
+/* Ajuste no H2 para não bater no botão */
+.Carrinho h2 {
+    margin-top: 10px;
+    padding-right: 40px; /* Abre espaço para o X */
+}
+
+/* ====== FOOTER ====== */
+footer {
+    background-color: #052a44; /* Azul mais escuro que o corpo */
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 999;
+    font-size: 0.9rem;
+}

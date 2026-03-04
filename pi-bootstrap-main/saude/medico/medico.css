@@ -1,0 +1,36 @@
+:root {
+    --sidebar-width: 280px;
+}
+
+body {
+    background-color: #f8fafc;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@media (min-width: 768px) {
+    .sidebar {
+        width: var(--sidebar-width);
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+    }
+    .main-content {
+        margin-left: var(--sidebar-width);
+    }
+}
+
+.card-appointment {
+    border-radius: 0.875rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-appointment:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.status-badge {
+    border-radius: 20px;
+    font-weight: 600;
+}
